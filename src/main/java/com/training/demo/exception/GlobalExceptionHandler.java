@@ -161,6 +161,37 @@ public class GlobalExceptionHandler {
 	                "The request conflicts with existing data",
 	                request, null);
 	    }
+	    @ExceptionHandler(OrderNotFoundException.class)
+	    public ResponseEntity<ApiError> handleOrderNotFound(
+	            OrderNotFoundException ex,
+	            HttpServletRequest request) {
+
+	        log.warn("Order not found: {}", ex.getMessage());
+
+	        return build(
+	                HttpStatus.NOT_FOUND,
+	                "ORDER_NOT_FOUND",
+	                ex.getMessage(),
+	                request,
+	                null
+	        );
+	    }
+
+	    @ExceptionHandler(InvalidOrderStatusException.class)
+	    public ResponseEntity<ApiError> handleInvalidOrderStatus(
+	            InvalidOrderStatusException ex,
+	            HttpServletRequest request) {
+
+	        log.warn("Invalid order status: {}", ex.getMessage());
+
+	        return build(
+	                HttpStatus.CONFLICT,
+	                "INVALID_ORDER_STATUS",
+	                ex.getMessage(),
+	                request,
+	                null
+	        );
+	    }
 
 	    @ExceptionHandler({
 	        OptimisticLockingFailureException.class,

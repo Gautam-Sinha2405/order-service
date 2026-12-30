@@ -1,3 +1,4 @@
+
 package com.training.demo.config;
 
 import java.time.Duration;
@@ -47,5 +48,12 @@ public class DownstreamServicesProperties {
 
         @NotNull
         private Duration readTimeout;
+
+        // Basic Authentication credentials
+        @NotBlank
+        private String username;
+
+        @NotBlank
+        private String password;
     }
 }

@@ -60,34 +60,36 @@ public class OrderSagaOrchestrator {
 
             stateService.logSuccess(orderId, currentStep, null);
 
-            // Step 2: Reserve inventory
+         // Step 2: Reserve inventory
             currentStep = SagaStep.RESERVE_INVENTORY;
-
-            compensations.push(new CompensatingAction(
-                    currentStep,
-                    () -> inventoryClient.release(orderId)));
 
             ReservationDto reservation = inventoryClient.reserve(
                     new ReserveStockRequest(
                             orderId,
                             toReservationItems(request)));
 
-            BigDecimal total = stateService.markInventoryReserved(orderId, reservation);
-
-            // Step 3: Debit wallet
-            currentStep = SagaStep.DEBIT_WALLET;
-
+            // Register compensation only after successful reservation
             compensations.push(new CompensatingAction(
                     currentStep,
-                    () -> customerClient.refund(
-                            customerId,
-                            new WalletRefundRequest(orderId))));
+                    () -> inventoryClient.release(orderId)));
+
+            BigDecimal total = stateService.markInventoryReserved(orderId, reservation);
+            
+         // Step 3: Debit wallet
+            currentStep = SagaStep.DEBIT_WALLET;
 
             customerClient.debit(
                     customerId,
                     new WalletDebitRequest(
                             total,
                             String.valueOf(orderId)));
+
+            // Register refund compensation only after successful debit
+            compensations.push(new CompensatingAction(
+                    currentStep,
+                    () -> customerClient.refund(
+                            customerId,
+                            new WalletRefundRequest(orderId))));
 
             stateService.markPaymentCompleted(orderId);
 
