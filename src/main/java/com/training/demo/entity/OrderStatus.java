@@ -1,17 +1,19 @@
 package com.training.demo.entity;
 
 public enum OrderStatus {
-	PENDING,
+	 	PENDING,
 
-	INVENTORY_RESERVED,
+	    INVENTORY_RESERVED,
 
-	PAYMENT_COMPLETED,
+	    PAYMENT_COMPLETED,
 
-	CONFIRMED,
+	    CONFIRMED,
 
-	CANCELLED,
+	    FAILED,
 
-	COMPENSATION_FAILED
+	    CANCELLED,
+
+	    COMPENSATION_FAILED
 
 
 }

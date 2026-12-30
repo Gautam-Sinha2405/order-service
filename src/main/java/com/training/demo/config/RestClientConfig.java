@@ -51,10 +51,14 @@ public class RestClientConfig {
 
         requestFactory.setReadTimeout(endpoint.getReadTimeout());
 
-        return builder
+        return builder.clone()
                 .baseUrl(endpoint.getBaseUrl())
                 .requestFactory(requestFactory)
                 .requestInterceptor(new CorrelationIdInterceptor())
+                .defaultHeaders(headers ->
+                        headers.setBasicAuth(
+                                endpoint.getUsername(),
+                                endpoint.getPassword()))
                 .build();
     }
 }

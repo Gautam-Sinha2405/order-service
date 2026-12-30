@@ -137,10 +137,11 @@ public class OrderStateService {
 
 	        order.setStatus(
 	                compensated
-	                        ? OrderStatus.CANCELLED
+	                        ? OrderStatus.FAILED
 	                        : OrderStatus.COMPENSATION_FAILED
 	        );
 	    }
+	    
 
 	    public void markRecovered(Long orderId) {
 

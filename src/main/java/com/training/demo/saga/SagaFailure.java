@@ -30,12 +30,12 @@ public class SagaFailure {
 
         if (ex instanceof RemoteServiceException remote) {
 
-            if (remote.isClientError()) {
-                return new SagaFailure(
-                        HttpStatus.UNPROCESSABLE_CONTENT,
-                        remote.getErrorCode(),
-                        remote.getMessage());
-            }
+        	if (remote.isClientError()) {
+        	    return new SagaFailure(
+        	            HttpStatus.valueOf(remote.getHttpStatus()),
+        	            remote.getErrorCode(),
+        	            remote.getMessage());
+        	}
 
             ErrorCode code = remote.isUnavailable()
                     ? ErrorCode.DOWNSTREAM_UNAVAILABLE
